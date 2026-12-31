@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elastic-npu-reservations"
+version = "1.0.0"
+description = "Simulator and evaluation for periodic servers with elastic budgets on a shared NPU"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Stefan Groesbrink"}]
+
+[project.optional-dependencies]
+figure = ["matplotlib>=3.7"]
+test = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["npusim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

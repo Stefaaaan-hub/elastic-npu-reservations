@@ -1,0 +1,190 @@
+{
+ "factor": 20,
+ "missions": 100,
+ "rows": [
+  {
+   "method": "fixed, person",
+   "results": 79671,
+   "late": 0,
+   "escalations": {
+    "transit": [
+     0,
+     10319
+    ],
+    "inspection": [
+     0,
+     2307
+    ],
+    "approach": [
+     0,
+     3469
+    ],
+    "landing": [
+     0,
+     698
+    ]
+   }
+  },
+  {
+   "method": "fixed, obstacle",
+   "results": 79671,
+   "late": 0,
+   "escalations": {
+    "transit": [
+     10312,
+     10312
+    ],
+    "inspection": [
+     2313,
+     2313
+    ],
+    "approach": [
+     3472,
+     3472
+    ],
+    "landing": [
+     707,
+     707
+    ]
+   }
+  },
+  {
+   "method": "elastic",
+   "results": 79671,
+   "late": 0,
+   "escalations": {
+    "transit": [
+     10302,
+     10322
+    ],
+    "inspection": [
+     8,
+     2317
+    ],
+    "approach": [
+     0,
+     3469
+    ],
+    "landing": [
+     0,
+     698
+    ]
+   }
+  },
+  {
+   "method": "two NPUs",
+   "results": 79671,
+   "late": 0,
+   "escalations": {
+    "transit": [
+     10311,
+     10311
+    ],
+    "inspection": [
+     2312,
+     2312
+    ],
+    "approach": [
+     3473,
+     3473
+    ],
+    "landing": [
+     714,
+     714
+    ]
+   }
+  },
+  {
+   "method": "fixed, person + idle",
+   "results": 79671,
+   "late": 0,
+   "escalations": {
+    "transit": [
+     0,
+     10319
+    ],
+    "inspection": [
+     0,
+     2307
+    ],
+    "approach": [
+     0,
+     3469
+    ],
+    "landing": [
+     0,
+     698
+    ]
+   }
+  },
+  {
+   "method": "fixed, obstacle + idle",
+   "results": 79671,
+   "late": 0,
+   "escalations": {
+    "transit": [
+     10312,
+     10312
+    ],
+    "inspection": [
+     2313,
+     2313
+    ],
+    "approach": [
+     3472,
+     3472
+    ],
+    "landing": [
+     707,
+     707
+    ]
+   }
+  },
+  {
+   "method": "elastic + idle",
+   "results": 79671,
+   "late": 0,
+   "escalations": {
+    "transit": [
+     10302,
+     10322
+    ],
+    "inspection": [
+     8,
+     2317
+    ],
+    "approach": [
+     0,
+     3469
+    ],
+    "landing": [
+     0,
+     698
+    ]
+   }
+  },
+  {
+   "method": "no servers",
+   "results": 79671,
+   "late": 79671,
+   "escalations": {
+    "transit": [
+     0,
+     0
+    ],
+    "inspection": [
+     0,
+     0
+    ],
+    "approach": [
+     0,
+     0
+    ],
+    "landing": [
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}
