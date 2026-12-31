@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: If you use this software, please cite it as below.
 type: software
 title: "Elastic reservations on a shared NPU: simulator and evaluation"
-version: 1.0.0
+version: 1.1.0
+doi: 10.5281/zenodo.25831536
 license: MIT
 authors:
   - family-names: Groesbrink

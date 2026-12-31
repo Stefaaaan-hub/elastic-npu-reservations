@@ -9,10 +9,14 @@ the parameters alone, without the kernel's own accounting:
   length      the WCET of an NPU segment is at most delta
   period      an NPU segment lies inside one server period
   budget      a server executes at most its budget per period
+  start       at the start of an NPU segment, its WCET, plus xi where a resumption
+              is due, fits into the rest of the budget and of the period
+  suspended   a server that the start rule suspended starts no segment before the
+              next period
   time        a complete segment takes between its shortest time and its WCET,
-              plus xi where a resumption is due
-  resumption  xi is paid exactly when another network ran in between (exact if all
-              segments take their WCET)
+              plus xi where a resumption is due, that is, where another network ran
+              in between
+  resumption  the same with equality if all segments take their WCET
   deadline    every guaranteed result is ready by its deadline
   dropped     no job runs after its deadline, except for the end of an NPU segment
   kernel      the kernel itself recorded no violation (minima, capacity, deadlines)
@@ -21,13 +25,14 @@ the parameters alone, without the kernel's own accounting:
 from __future__ import annotations
 
 import bisect
+import math
 from collections import defaultdict
 from dataclasses import dataclass, field
 
 from .drone import DELTA_US
 
-CHECKS = ("exclusive", "contiguous", "length", "period", "budget", "time", "resumption",
-          "deadline", "dropped", "kernel")
+CHECKS = ("exclusive", "contiguous", "length", "period", "budget", "start", "suspended",
+          "time", "resumption", "deadline", "dropped", "kernel")
 
 
 @dataclass(eq=False)
@@ -58,7 +63,7 @@ class Log:
     def __init__(self, workload):
         self.workload = workload
         self.segments: list[LoggedSegment] = []
-        self.first_result: dict[str, int] = {}              # job -> small network complete
+        self.results: dict[str, list[int]] = defaultdict(list)      # job -> ends of its networks
         self._of: dict[int, LoggedSegment] = {}
         self._keep = []                                     # so that ids stay unique
 
@@ -83,8 +88,8 @@ class Log:
         entry.pieces.append((t0, t1))
         self.workload.progress(segment, server, t0, t1)
         entry.complete = segment.remaining_us <= 0
-        if job.completed and job.name not in self.first_result:
-            self.first_result[job.name] = t1
+        if job.completed > len(self.results[job.name]):
+            self.results[job.name].append(t1)
 
 
 @dataclass
@@ -120,6 +125,10 @@ def check(sim, result, log: Log, all_wcet: bool) -> dict[str, Check]:
     budgets, executed = defaultdict(list), defaultdict(int)
     for t, server, b in result.budget_changes:
         budgets[server].append((t, b))
+
+    def budget_in(server: str, k: int) -> int:
+        return [b for t, b in budgets[server] if t <= k * sim.period_us][-1]
+
     for s in log.segments:
         for t0, t1 in s.pieces:
             while t0 < t1:                                  # split at period boundaries
@@ -128,23 +137,37 @@ def check(sim, result, log: Log, all_wcet: bool) -> dict[str, Check]:
                 executed[s.server, k] += end - t0
                 t0 = end
     for (server, k), time in executed.items():
-        budget = [b for t, b in budgets[server] if t <= k * sim.period_us][-1]
+        budget = budget_in(server, k)
         out["budget"].test(time <= budget, f"{server}, period {k}: {time} > {budget} us")
 
     previous = {b.number: a for segments in per_job.values() for a, b in zip(segments, segments[1:])}
     starts = {npu: sorted((s.start_us, s.number, s.job.name) for s in per_resource[npu])
               for npu in sim.npus}
+    resumption = {}                                         # NPU segment -> xi or 0
+    for s in on_npu:
+        before = previous.get(s.number)
+        lst, between = starts[s.resource], []
+        if s.index > 0 and before.resource == s.resource:
+            between = lst[bisect.bisect_left(lst, (before.end_us,)):
+                          bisect.bisect_left(lst, (s.start_us,))]
+        resumption[s.number] = sim.xi_us if any(job != s.job.name for _, _, job in between) else 0
+
+    suspended_at = {}                                       # (server, period) -> time
+    for t, server, _ in result.suspensions:
+        suspended_at.setdefault((server, t // sim.period_us), t)
+    used = defaultdict(int)                                 # before the start of the segment
+    for s in sorted(on_npu, key=lambda s: s.start_us):
+        name = f"{s.job.name}, network {s.network}, segment {s.index}"
+        k, need = s.start_us // sim.period_us, s.wcet_us + resumption[s.number]
+        out["start"].test(need <= budget_in(s.server, k) - used[s.server, k]
+                          and s.start_us + need <= (k + 1) * sim.period_us, name)
+        out["suspended"].test(s.start_us < suspended_at.get((s.server, k), math.inf), name)
+        used[s.server, k] += s.end_us - s.start_us
+
     for s in log.segments:
         if not s.complete:
             continue
-        name, xi = f"{s.job.name}, network {s.network}, segment {s.index}", 0
-        before = previous.get(s.number)
-        if s.resource in sim.npus and s.index > 0 and before.resource == s.resource:
-            lst = starts[s.resource]
-            between = lst[bisect.bisect_left(lst, (before.end_us,)):
-                          bisect.bisect_left(lst, (s.start_us,))]
-            if any(job != s.job.name for _, _, job in between):
-                xi = sim.xi_us
+        name, xi = f"{s.job.name}, network {s.network}, segment {s.index}", resumption.get(s.number, 0)
         time = s.end_us - s.start_us if s.resource in sim.npus else sum(b - a for a, b in s.pieces)
         out["time"].test(s.bcet_us <= time - xi <= s.wcet_us, name)
         if all_wcet and s.resource in sim.npus:
@@ -153,8 +176,8 @@ def check(sim, result, log: Log, all_wcet: bool) -> dict[str, Check]:
     for name, segments in per_job.items():
         job = segments[0].job
         if job.function.hi and job.deadline_us <= sim.horizon_us:
-            done = log.first_result.get(name)
-            out["deadline"].test(done is not None and done <= job.deadline_us, name)
+            done = log.results[name]
+            out["deadline"].test(bool(done) and done[0] <= job.deadline_us, name)
         for s in segments:
             out["dropped"].test(s.end_us <= job.deadline_us or
                                 (s.resource in sim.npus and s.start_us < job.deadline_us), name)

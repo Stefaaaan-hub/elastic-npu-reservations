@@ -14,7 +14,7 @@ Assumptions
   WCET = 1.2 x published time, plus the overhead of the division into segments;
   shortest execution time = 75 % of the WCET on the NPU and 90 % on the core;
   pre- and postprocessing of 1.5 ms and 1.0 ms; escalation rates of 5 % and 10 %
-  in calm scenes; the length of the bursts, the phases, and the importances.
+  in calm scenes; the length of the bursts, the phases, and the weights.
 """
 
 from __future__ import annotations

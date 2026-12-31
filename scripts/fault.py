@@ -1,4 +1,4 @@
-"""What isolation is worth: the person detector requests 20 times its declared work.
+"""What isolation is worth: the person detector runs its small network 20 times per frame.
 
     python scripts/fault.py [--missions 100] [--out results] [--workers 4]
 

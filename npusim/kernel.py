@@ -11,7 +11,7 @@ and a server starts one only by the start rule of the letter:
 
   a) its remaining budget covers the WCET of the segment, plus xi if the network
      was preempted, and
-  b) the segment ends before the end of the period even in the worst case.
+  b) the segment ends by the end of the period even in the worst case.
 
 Otherwise the server is suspended until the next period.
 """
@@ -74,6 +74,7 @@ class Result:
     violations: list[str] = field(default_factory=list)
     busy_us: dict[str, int] = field(default_factory=dict)                       # per server
     budget_changes: list[tuple[int, str, int]] = field(default_factory=list)    # time, server, budget
+    suspensions: list[tuple[int, str, str]] = field(default_factory=list)       # time, server, condition
 
 
 @dataclass
@@ -212,6 +213,7 @@ class Simulation:
         else:
             self._start(s, segment, t, charged=True)
             return True
+        self.result.suspensions.append((t, s.id, s.suspended_by))
         return False
 
     def _use_idle_time(self, npu: str, t: int, running: dict) -> None:

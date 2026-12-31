@@ -9,19 +9,19 @@
    "escalations": {
     "transit": [
      0,
-     10319
+     10303
     ],
     "inspection": [
      0,
-     2307
+     2131
     ],
     "approach": [
      0,
-     3469
+     3536
     ],
     "landing": [
      0,
-     698
+     567
     ]
    }
   },
@@ -31,20 +31,43 @@
    "late": 0,
    "escalations": {
     "transit": [
-     10312,
-     10312
+     10303,
+     10303
     ],
     "inspection": [
-     2313,
-     2313
+     2131,
+     2131
     ],
     "approach": [
-     3472,
-     3472
+     3536,
+     3536
     ],
     "landing": [
-     707,
-     707
+     567,
+     567
+    ]
+   }
+  },
+  {
+   "method": "fixed, equal",
+   "results": 79671,
+   "late": 0,
+   "escalations": {
+    "transit": [
+     10303,
+     10303
+    ],
+    "inspection": [
+     2131,
+     2131
+    ],
+    "approach": [
+     3536,
+     3536
+    ],
+    "landing": [
+     567,
+     567
     ]
    }
   },
@@ -54,20 +77,20 @@
    "late": 0,
    "escalations": {
     "transit": [
-     10302,
-     10322
+     10287,
+     10303
     ],
     "inspection": [
-     8,
-     2317
+     2,
+     2131
     ],
     "approach": [
      0,
-     3469
+     3536
     ],
     "landing": [
      0,
-     698
+     567
     ]
    }
   },
@@ -77,20 +100,20 @@
    "late": 0,
    "escalations": {
     "transit": [
-     10311,
-     10311
+     10303,
+     10303
     ],
     "inspection": [
-     2312,
-     2312
+     2131,
+     2131
     ],
     "approach": [
-     3473,
-     3473
+     3536,
+     3536
     ],
     "landing": [
-     714,
-     714
+     567,
+     567
     ]
    }
   },
@@ -101,19 +124,19 @@
    "escalations": {
     "transit": [
      0,
-     10319
+     10303
     ],
     "inspection": [
      0,
-     2307
+     2131
     ],
     "approach": [
      0,
-     3469
+     3536
     ],
     "landing": [
      0,
-     698
+     567
     ]
    }
   },
@@ -123,20 +146,43 @@
    "late": 0,
    "escalations": {
     "transit": [
-     10312,
-     10312
+     10303,
+     10303
     ],
     "inspection": [
-     2313,
-     2313
+     2131,
+     2131
     ],
     "approach": [
-     3472,
-     3472
+     3536,
+     3536
     ],
     "landing": [
-     707,
-     707
+     567,
+     567
+    ]
+   }
+  },
+  {
+   "method": "fixed, equal + idle",
+   "results": 79671,
+   "late": 0,
+   "escalations": {
+    "transit": [
+     10303,
+     10303
+    ],
+    "inspection": [
+     2131,
+     2131
+    ],
+    "approach": [
+     3536,
+     3536
+    ],
+    "landing": [
+     567,
+     567
     ]
    }
   },
@@ -146,20 +192,20 @@
    "late": 0,
    "escalations": {
     "transit": [
-     10302,
-     10322
+     10287,
+     10303
     ],
     "inspection": [
-     8,
-     2317
+     2,
+     2131
     ],
     "approach": [
      0,
-     3469
+     3536
     ],
     "landing": [
      0,
-     698
+     567
     ]
    }
   },

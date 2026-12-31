@@ -14,8 +14,8 @@ Python 3.10 or newer; only Fig. 1 needs a package (matplotlib).
 
 ```bash
 pip install -e ".[figure,test]"
-python scripts/evaluate.py         # 4 min: evaluation.json, figure.json
-python scripts/fault.py            # 90 s: fault.json
+python scripts/evaluate.py         # 8 min: evaluation.json, figure.json
+python scripts/fault.py            # 3 min: fault.json
 python scripts/random_systems.py   # 20 s: random_systems.json
 python scripts/fig1.py             # fig1.pdf
 python scripts/check_letter.py     # compares the numbers of the letter with these files
@@ -37,13 +37,27 @@ The times are for four cores. All random numbers are seeded, so the runs reprodu
 | Module | Content |
 |---|---|
 | `npusim/drone.py` | the case study: networks, functions, escalation rates, missions |
-| `npusim/budgets.py` | equations (1) to (4): capacity test, budget levels, budget table, completion rate |
+| `npusim/budgets.py` | equations (1) to (4): capacity test, budget levels, budget table, share of guaranteed escalations |
 | `npusim/kernel.py` | the servers, the start rule, and changes of the budget table |
 | `npusim/workload.py` | frames, segments, escalations, deadlines |
 | `npusim/methods.py` | the methods that the letter compares |
 | `npusim/audit.py` | checks a finished run from its execution log, without the kernel's accounting |
 
 `scripts/random_systems.py` shares no code with the simulator.
+
+## Methods
+
+| Name in the results | In the letter |
+|---|---|
+| `elastic` | Elastic: one entry of the budget table per situation |
+| `fixed, person`, `fixed, obstacle` | Fixed: the escalation level always belongs to the same detector |
+| `fixed, equal` | Fixed, equal: one server period per frame, and equal budgets for both detectors, which guarantee no escalation |
+| `two NPUs` | Two NPUs: person detection has an NPU of its own |
+| `elastic, 1 s late` | every change of situation is reported 1 s late |
+| `... + idle` | servers may also use idle NPU time beyond their budgets |
+| `no servers` | No servers: fixed priorities |
+
+An escalation is *guaranteed* if its function holds the escalation level from the release to the deadline of the frame. It is *completed* if the result of the larger network is ready by the deadline, with or without a guarantee.
 
 ## Data and assumptions
 
@@ -58,12 +72,23 @@ The repository contains no third-party files, only the following published numbe
 The following values are assumptions:
 
 - The WCET is 1.2 times the published time plus 4.8 % for the division into segments of at most 1 ms.
-- Execution times are uniformly distributed between 75 % and 100 % of the WCET on the NPU, and between 90 % and 100 % on the core.
-- Pre- and postprocessing take at most 1.5 ms and 1.0 ms per frame on a core reserved for the detector.
+- Execution times are uniformly distributed between 75 % and 100 % of the WCET on the NPU, and between 90 % and 100 % on the CPU core. They are independent for every segment (`uniform`) or have the same share for all segments of a frame (`frame`). In a third set of runs, every segment takes its WCET (`wcet`).
+- Pre- and postprocessing take at most 1.5 ms and 1.0 ms per frame on a CPU core reserved for the detector.
 - The escalation rates in calm scenes are 5 % and 10 %, and an escalation is followed by another one with probability 0.7.
-- The importances, the order of the mission phases, and their lengths are chosen for the case study.
+- The weights, the order of the mission phases, and their lengths are chosen for the case study.
 
 Interference through the shared memory is not modeled.
+
+## Changes in version 1.1.0
+
+The numbers of the letter come from this version.
+
+- The network of the inspection function follows from its budget level. Version 1.0.0 chose the largest network also at the two lower levels, which the budget table of the letter does not use, and ran the smallest one without a budget.
+- All methods see the same escalations and execution times in a mission. In version 1.0.0, they differed between the methods.
+- Only frames whose deadline lies inside the mission are counted, for all shares.
+- New: the share of guaranteed escalations, the fixed partitioning with equal budgets, execution times that are correlated within a frame, and the response times of escalations and of the inspection function.
+- The audit also checks the start rule at every start of a segment.
+- Fig. 1 takes the suspensions from the execution log. Version 1.0.0 derived them from the schedule and missed one.
 
 ## Authorship
 

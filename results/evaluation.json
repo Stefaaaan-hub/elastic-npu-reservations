@@ -105,64 +105,115 @@
    ]
   }
  },
+ "equal_split_us": {
+  "person": 28883,
+  "obstacle": 28883,
+  "inspection": 8900
+ },
  "rows": [
   {
    "method": "fixed, person",
    "exec": "uniform",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 0.15153698366954851,
-    "inspection": 0.4960955443270556,
-    "approach": 0.4915014164305949,
-    "landing": 0.9175861599237161
-   },
-   "completed_all": 0.45633180785355393,
-   "completed_all_ci95": 0.010797544334590563,
-   "escalations": {
-    "transit": 12492,
-    "inspection": 4354,
-    "approach": 7060,
-    "landing": 7341
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.4580203388926019,
-   "hi_results": 159442,
+   "hi_results": 159342,
    "hi_late": 0,
    "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.45735286896783134,
+   "guaranteed": {
+    "transit": [
+     1746,
+     12049
+    ],
+    "inspection": [
+     2291,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.4615635073096083,
+    "ci95": 0.00893660594067379
+   },
+   "completed": {
+    "transit": [
+     1746,
+     12049
+    ],
+    "inspection": [
+     2291,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.4615635073096083,
+    "ci95": 0.00893660594067379
+   },
    "escalations_with_level": [
-    14239,
-    14239
+    14176,
+    14176
    ],
    "escalations_without_level": [
     0,
-    16988
+    16537
    ],
-   "longest_response_us": 41103,
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 41112,
+    "escalation with level": 49004,
+    "inspection with level": 54885
+   },
    "changes_off_boundary": 0,
    "audit": {
     "exclusive": [
-     3974144,
+     3970056,
      0
     ],
     "contiguous": [
-     2953268,
+     2948821,
      0
     ],
     "length": [
-     2953268,
+     2948821,
      0
     ],
     "period": [
-     2953268,
+     2948821,
      0
     ],
     "budget": [
-     692743,
+     692318,
+     0
+    ],
+    "start": [
+     2948821,
+     0
+    ],
+    "suspended": [
+     2948821,
      0
     ],
     "time": [
-     3272228,
+     3267782,
      0
     ],
     "resumption": [
@@ -174,7 +225,7 @@
      0
     ],
     "dropped": [
-     3272287,
+     3267844,
      0
     ],
     "kernel": [
@@ -188,58 +239,104 @@
    "exec": "uniform",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 0.8514472530101268,
-    "inspection": 0.5030871255431054,
-    "approach": 0.4951195360022634,
-    "landing": 0.0825587752870421
-   },
-   "completed_all": 0.5425732451516023,
-   "completed_all_ci95": 0.011044478291785982,
-   "escalations": {
-    "transit": 12541,
-    "inspection": 4373,
-    "approach": 7069,
-    "landing": 7316
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.4637107249287403,
-   "hi_results": 159443,
+   "hi_results": 159342,
    "hi_late": 0,
    "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.46218823340482995,
+   "guaranteed": {
+    "transit": [
+     10303,
+     12049
+    ],
+    "inspection": [
+     2131,
+     4422
+    ],
+    "approach": [
+     3536,
+     6946
+    ],
+    "landing": [
+     567,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.5384364926903917,
+    "ci95": 0.00893660594067379
+   },
+   "completed": {
+    "transit": [
+     10303,
+     12049
+    ],
+    "inspection": [
+     2131,
+     4422
+    ],
+    "approach": [
+     3536,
+     6946
+    ],
+    "landing": [
+     567,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.5384364926903917,
+    "ci95": 0.00893660594067379
+   },
    "escalations_with_level": [
-    16981,
-    16981
+    16537,
+    16537
    ],
    "escalations_without_level": [
     0,
-    14317
+    14176
    ],
-   "longest_response_us": 28728,
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 28698,
+    "escalation with level": 54506,
+    "inspection with level": 54823
+   },
    "changes_off_boundary": 0,
    "audit": {
     "exclusive": [
-     3992810,
+     3983034,
      0
     ],
     "contiguous": [
-     2989729,
+     2979906,
      0
     ],
     "length": [
-     2989729,
+     2979906,
      0
     ],
     "period": [
-     2989729,
+     2979906,
      0
     ],
     "budget": [
-     695802,
+     694886,
+     0
+    ],
+    "start": [
+     2979906,
+     0
+    ],
+    "suspended": [
+     2979906,
      0
     ],
     "time": [
-     3308705,
+     3298880,
      0
     ],
     "resumption": [
@@ -251,7 +348,130 @@
      0
     ],
     "dropped": [
-     3308754,
+     3298929,
+     0
+    ],
+    "kernel": [
+     100,
+     0
+    ]
+   }
+  },
+  {
+   "method": "fixed, equal",
+   "exec": "uniform",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.48984657318872177,
+   "guaranteed": {
+    "transit": [
+     0,
+     12049
+    ],
+    "inspection": [
+     0,
+     4422
+    ],
+    "approach": [
+     0,
+     6946
+    ],
+    "landing": [
+     0,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.0,
+    "ci95": 0.0
+   },
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   },
+   "escalations_with_level": [
+    0,
+    0
+   ],
+   "escalations_without_level": [
+    30713,
+    30713
+   ],
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 40878,
+    "escalation with level": 0,
+    "inspection with level": 62277
+   },
+   "changes_off_boundary": 0,
+   "audit": {
+    "exclusive": [
+     4188171,
+     0
+    ],
+    "contiguous": [
+     3166995,
+     0
+    ],
+    "length": [
+     3166995,
+     0
+    ],
+    "period": [
+     3166995,
+     0
+    ],
+    "budget": [
+     398837,
+     0
+    ],
+    "start": [
+     3166995,
+     0
+    ],
+    "suspended": [
+     3166995,
+     0
+    ],
+    "time": [
+     3485968,
+     0
+    ],
+    "resumption": [
+     0,
+     0
+    ],
+    "deadline": [
+     159342,
+     0
+    ],
+    "dropped": [
+     3486023,
      0
     ],
     "kernel": [
@@ -265,58 +485,104 @@
    "exec": "uniform",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 0.851201404965275,
-    "inspection": 0.49701971572673087,
-    "approach": 0.4924402995619613,
-    "landing": 0.917574931880109
-   },
-   "completed_all": 0.7363125279499138,
-   "completed_all_ci95": 0.00944640685456573,
-   "escalations": {
-    "transit": 12527,
-    "inspection": 4362,
-    "approach": 7077,
-    "landing": 7340
-   },
-   "inspection_accuracy": 0.7508656332772776,
-   "npu_load": 0.4049293748452485,
-   "hi_results": 159440,
+   "hi_results": 159342,
    "hi_late": 0,
    "violations": 0,
+   "inspection_accuracy": 0.7509329195300377,
+   "npu_load": 0.40358609508837734,
+   "guaranteed": {
+    "transit": [
+     10271,
+     12049
+    ],
+    "inspection": [
+     2290,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.7391007065412041,
+    "ci95": 0.009246421652845364
+   },
+   "completed": {
+    "transit": [
+     10288,
+     12049
+    ],
+    "inspection": [
+     2292,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.7397193370885293,
+    "ci95": 0.009278373917516158
+   },
    "escalations_with_level": [
-    23004,
-    23004
+    22700,
+    22700
    ],
    "escalations_without_level": [
-    28,
-    8283
+    19,
+    8013
    ],
-   "longest_response_us": 41146,
+   "inspection_with_level": [
+    22495,
+    22495
+   ],
+   "longest_response_us": {
+    "first result": 41112,
+    "escalation with level": 53802,
+    "inspection with level": 53870
+   },
    "changes_off_boundary": 0,
    "audit": {
     "exclusive": [
-     3305092,
+     3296227,
      0
     ],
     "contiguous": [
-     2612658,
+     2604157,
      0
     ],
     "length": [
-     2612658,
+     2604157,
      0
     ],
     "period": [
-     2612658,
+     2604157,
      0
     ],
     "budget": [
-     580547,
+     579598,
+     0
+    ],
+    "start": [
+     2604157,
+     0
+    ],
+    "suspended": [
+     2604157,
      0
     ],
     "time": [
-     2931628,
+     2923130,
      0
     ],
     "resumption": [
@@ -328,7 +594,7 @@
      0
     ],
     "dropped": [
-     2931677,
+     2923179,
      0
     ],
     "kernel": [
@@ -342,58 +608,104 @@
    "exec": "uniform",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 1.0,
-    "inspection": 1.0,
-    "approach": 1.0,
-    "landing": 1.0
-   },
-   "completed_all": 1.0,
-   "completed_all_ci95": 0.0,
-   "escalations": {
-    "transit": 12515,
-    "inspection": 4337,
-    "approach": 6870,
-    "landing": 7327
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.4909515014986366,
-   "hi_results": 159473,
+   "hi_results": 159342,
    "hi_late": 0,
    "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.4899730366647236,
+   "guaranteed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   },
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   },
    "escalations_with_level": [
-    31030,
-    31030
+    30713,
+    30713
    ],
    "escalations_without_level": [
     0,
     0
    ],
-   "longest_response_us": 13737,
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 13773,
+    "escalation with level": 48981,
+    "inspection with level": 49811
+   },
    "changes_off_boundary": 0,
    "audit": {
     "exclusive": [
-     6475866,
+     6470692,
      0
     ],
     "contiguous": [
-     3173629,
+     3167274,
      0
     ],
     "length": [
-     3173629,
+     3167274,
      0
     ],
     "period": [
-     3173629,
+     3167274,
      0
     ],
     "budget": [
-     547284,
+     546644,
+     0
+    ],
+    "start": [
+     3167274,
+     0
+    ],
+    "suspended": [
+     3167274,
      0
     ],
     "time": [
-     3492620,
+     3486271,
      0
     ],
     "resumption": [
@@ -405,7 +717,7 @@
      0
     ],
     "dropped": [
-     3492681,
+     3486324,
      0
     ],
     "kernel": [
@@ -419,58 +731,104 @@
    "exec": "uniform",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 0.8245628044398308,
-    "inspection": 0.5026273703449852,
-    "approach": 0.499078406351907,
-    "landing": 0.917574931880109
-   },
-   "completed_all": 0.7279902853673346,
-   "completed_all_ci95": 0.009494921160536808,
-   "escalations": {
-    "transit": 12523,
-    "inspection": 4377,
-    "approach": 7053,
-    "landing": 7340
-   },
-   "inspection_accuracy": 0.7007609752552829,
-   "npu_load": 0.40436396864052826,
-   "hi_results": 159440,
+   "hi_results": 159342,
    "hi_late": 0,
    "violations": 0,
+   "inspection_accuracy": 0.7020822655730437,
+   "npu_load": 0.40273474549445926,
+   "guaranteed": {
+    "transit": [
+     9897,
+     12049
+    ],
+    "inspection": [
+     2231,
+     4422
+    ],
+    "approach": [
+     3409,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.724969882460196,
+    "ci95": 0.00920734166088814
+   },
+   "completed": {
+    "transit": [
+     9906,
+     12049
+    ],
+    "inspection": [
+     2236,
+     4422
+    ],
+    "approach": [
+     3423,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.7258815485299385,
+    "ci95": 0.009185202485590686
+   },
    "escalations_with_level": [
-    22730,
-    22730
+    22266,
+    22266
    ],
    "escalations_without_level": [
-    32,
-    8544
+    28,
+    8447
    ],
-   "longest_response_us": 41020,
+   "inspection_with_level": [
+    22495,
+    22495
+   ],
+   "longest_response_us": {
+    "first result": 41112,
+    "escalation with level": 53917,
+    "inspection with level": 53870
+   },
    "changes_off_boundary": 0,
    "audit": {
     "exclusive": [
-     3299142,
+     3288432,
      0
     ],
     "contiguous": [
-     2609067,
+     2598782,
      0
     ],
     "length": [
-     2609067,
+     2598782,
      0
     ],
     "period": [
-     2609067,
+     2598782,
      0
     ],
     "budget": [
-     580293,
+     579181,
+     0
+    ],
+    "start": [
+     2598782,
+     0
+    ],
+    "suspended": [
+     2598782,
      0
     ],
     "time": [
-     2928038,
+     2917755,
      0
     ],
     "resumption": [
@@ -482,7 +840,7 @@
      0
     ],
     "dropped": [
-     2928088,
+     2917804,
      0
     ],
     "kernel": [
@@ -496,162 +854,1176 @@
    "exec": "uniform",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 1.0,
-    "inspection": 1.0,
-    "approach": 1.0,
-    "landing": 1.0
-   },
-   "completed_all": 1.0,
-   "completed_all_ci95": 0.0,
-   "escalations": {
-    "transit": 12492,
-    "inspection": 4353,
-    "approach": 7061,
-    "landing": 7348
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.4937344799369457,
-   "hi_results": 159446,
+   "hi_results": 159342,
    "hi_late": 0,
-   "violations": 0
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.49213740922684224,
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   }
   },
   {
    "method": "fixed, obstacle + idle",
    "exec": "uniform",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 1.0,
-    "inspection": 1.0,
-    "approach": 1.0,
-    "landing": 1.0
-   },
-   "completed_all": 1.0,
-   "completed_all_ci95": 0.0,
-   "escalations": {
-    "transit": 12541,
-    "inspection": 4373,
-    "approach": 7069,
-    "landing": 7334
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.4938704844927173,
-   "hi_results": 159463,
+   "hi_results": 159342,
    "hi_late": 0,
-   "violations": 0
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.49205801218013956,
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   }
+  },
+  {
+   "method": "fixed, equal + idle",
+   "exec": "uniform",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.48984657318872177,
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   }
   },
   {
    "method": "elastic + idle",
    "exec": "uniform",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 1.0,
-    "inspection": 1.0,
-    "approach": 1.0,
-    "landing": 1.0
-   },
-   "completed_all": 1.0,
-   "completed_all_ci95": 0.0,
-   "escalations": {
-    "transit": 12527,
-    "inspection": 4361,
-    "approach": 7078,
-    "landing": 7352
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.47036491656540236,
-   "hi_results": 159452,
+   "hi_results": 159342,
    "hi_late": 0,
-   "violations": 0
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.42035609966053,
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   }
   },
   {
    "method": "no servers",
    "exec": "uniform",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 1.0,
-    "inspection": 1.0,
-    "approach": 1.0,
-    "landing": 1.0
-   },
-   "completed_all": 1.0,
-   "completed_all_ci95": 0.0,
-   "escalations": {
-    "transit": 12491,
-    "inspection": 4352,
-    "approach": 7062,
-    "landing": 7353
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.4912615878141524,
-   "hi_results": 159469,
+   "hi_results": 159342,
    "hi_late": 0,
-   "violations": 0
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.4896646489997069,
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   }
+  },
+  {
+   "method": "fixed, person",
+   "exec": "frame",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.4580399555964556,
+   "guaranteed": {
+    "transit": [
+     1746,
+     12049
+    ],
+    "inspection": [
+     2291,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.4615635073096083,
+    "ci95": 0.00893660594067379
+   },
+   "completed": {
+    "transit": [
+     1746,
+     12049
+    ],
+    "inspection": [
+     2291,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.4615635073096083,
+    "ci95": 0.00893660594067379
+   },
+   "escalations_with_level": [
+    14176,
+    14176
+   ],
+   "escalations_without_level": [
+    0,
+    16537
+   ],
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 41430,
+    "escalation with level": 50304,
+    "inspection with level": 57823
+   },
+   "changes_off_boundary": 0,
+   "audit": {
+    "exclusive": [
+     3984818,
+     0
+    ],
+    "contiguous": [
+     2955594,
+     0
+    ],
+    "length": [
+     2955594,
+     0
+    ],
+    "period": [
+     2955594,
+     0
+    ],
+    "budget": [
+     699130,
+     0
+    ],
+    "start": [
+     2955594,
+     0
+    ],
+    "suspended": [
+     2955594,
+     0
+    ],
+    "time": [
+     3274555,
+     0
+    ],
+    "resumption": [
+     0,
+     0
+    ],
+    "deadline": [
+     159342,
+     0
+    ],
+    "dropped": [
+     3274618,
+     0
+    ],
+    "kernel": [
+     100,
+     0
+    ]
+   }
+  },
+  {
+   "method": "fixed, obstacle",
+   "exec": "frame",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.4626593825695907,
+   "guaranteed": {
+    "transit": [
+     10303,
+     12049
+    ],
+    "inspection": [
+     2131,
+     4422
+    ],
+    "approach": [
+     3536,
+     6946
+    ],
+    "landing": [
+     567,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.5384364926903917,
+    "ci95": 0.00893660594067379
+   },
+   "completed": {
+    "transit": [
+     10303,
+     12049
+    ],
+    "inspection": [
+     2131,
+     4422
+    ],
+    "approach": [
+     3536,
+     6946
+    ],
+    "landing": [
+     567,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.5384364926903917,
+    "ci95": 0.00893660594067379
+   },
+   "escalations_with_level": [
+    16537,
+    16537
+   ],
+   "escalations_without_level": [
+    0,
+    14176
+   ],
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 28858,
+    "escalation with level": 56906,
+    "inspection with level": 58677
+   },
+   "changes_off_boundary": 0,
+   "audit": {
+    "exclusive": [
+     3990472,
+     0
+    ],
+    "contiguous": [
+     2985379,
+     0
+    ],
+    "length": [
+     2985379,
+     0
+    ],
+    "period": [
+     2985379,
+     0
+    ],
+    "budget": [
+     701185,
+     0
+    ],
+    "start": [
+     2985379,
+     0
+    ],
+    "suspended": [
+     2985379,
+     0
+    ],
+    "time": [
+     3304352,
+     0
+    ],
+    "resumption": [
+     0,
+     0
+    ],
+    "deadline": [
+     159342,
+     0
+    ],
+    "dropped": [
+     3304402,
+     0
+    ],
+    "kernel": [
+     100,
+     0
+    ]
+   }
+  },
+  {
+   "method": "fixed, equal",
+   "exec": "frame",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.4881398258766621,
+   "guaranteed": {
+    "transit": [
+     0,
+     12049
+    ],
+    "inspection": [
+     0,
+     4422
+    ],
+    "approach": [
+     0,
+     6946
+    ],
+    "landing": [
+     0,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.0,
+    "ci95": 0.0
+   },
+   "completed": {
+    "transit": [
+     9586,
+     12049
+    ],
+    "inspection": [
+     3450,
+     4422
+    ],
+    "approach": [
+     5430,
+     6946
+    ],
+    "landing": [
+     5787,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.7896656139094195,
+    "ci95": 0.00402010964529928
+   },
+   "escalations_with_level": [
+    0,
+    0
+   ],
+   "escalations_without_level": [
+    24253,
+    30713
+   ],
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 43199,
+    "escalation with level": 0,
+    "inspection with level": 64833
+   },
+   "changes_off_boundary": 0,
+   "audit": {
+    "exclusive": [
+     4187301,
+     0
+    ],
+    "contiguous": [
+     3158040,
+     0
+    ],
+    "length": [
+     3158040,
+     0
+    ],
+    "period": [
+     3158040,
+     0
+    ],
+    "budget": [
+     398837,
+     0
+    ],
+    "start": [
+     3158040,
+     0
+    ],
+    "suspended": [
+     3158040,
+     0
+    ],
+    "time": [
+     3477014,
+     0
+    ],
+    "resumption": [
+     0,
+     0
+    ],
+    "deadline": [
+     159342,
+     0
+    ],
+    "dropped": [
+     3477068,
+     0
+    ],
+    "kernel": [
+     100,
+     0
+    ]
+   }
+  },
+  {
+   "method": "elastic",
+   "exec": "frame",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.750899574373753,
+   "npu_load": 0.40383737851888013,
+   "guaranteed": {
+    "transit": [
+     10271,
+     12049
+    ],
+    "inspection": [
+     2290,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.7391007065412041,
+    "ci95": 0.009246421652845364
+   },
+   "completed": {
+    "transit": [
+     10287,
+     12049
+    ],
+    "inspection": [
+     2292,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.7396867775860385,
+    "ci95": 0.009282358999007848
+   },
+   "escalations_with_level": [
+    22700,
+    22700
+   ],
+   "escalations_without_level": [
+    18,
+    8013
+   ],
+   "inspection_with_level": [
+    22495,
+    22495
+   ],
+   "longest_response_us": {
+    "first result": 41430,
+    "escalation with level": 56766,
+    "inspection with level": 57579
+   },
+   "changes_off_boundary": 0,
+   "audit": {
+    "exclusive": [
+     3303716,
+     0
+    ],
+    "contiguous": [
+     2607527,
+     0
+    ],
+    "length": [
+     2607527,
+     0
+    ],
+    "period": [
+     2607527,
+     0
+    ],
+    "budget": [
+     577753,
+     0
+    ],
+    "start": [
+     2607527,
+     0
+    ],
+    "suspended": [
+     2607527,
+     0
+    ],
+    "time": [
+     2926503,
+     0
+    ],
+    "resumption": [
+     0,
+     0
+    ],
+    "deadline": [
+     159342,
+     0
+    ],
+    "dropped": [
+     2926553,
+     0
+    ],
+    "kernel": [
+     100,
+     0
+    ]
+   }
+  },
+  {
+   "method": "two NPUs",
+   "exec": "frame",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.489776943006082,
+   "guaranteed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   },
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   },
+   "escalations_with_level": [
+    30713,
+    30713
+   ],
+   "escalations_without_level": [
+    0,
+    0
+   ],
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 14398,
+    "escalation with level": 50304,
+    "inspection with level": 52223
+   },
+   "changes_off_boundary": 0,
+   "audit": {
+    "exclusive": [
+     6436484,
+     0
+    ],
+    "contiguous": [
+     3167258,
+     0
+    ],
+    "length": [
+     3167258,
+     0
+    ],
+    "period": [
+     3167258,
+     0
+    ],
+    "budget": [
+     552049,
+     0
+    ],
+    "start": [
+     3167258,
+     0
+    ],
+    "suspended": [
+     3167258,
+     0
+    ],
+    "time": [
+     3486255,
+     0
+    ],
+    "resumption": [
+     0,
+     0
+    ],
+    "deadline": [
+     159342,
+     0
+    ],
+    "dropped": [
+     3486309,
+     0
+    ],
+    "kernel": [
+     100,
+     0
+    ]
+   }
+  },
+  {
+   "method": "elastic, 1 s late",
+   "exec": "frame",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7020822655730437,
+   "npu_load": 0.40300128742749625,
+   "guaranteed": {
+    "transit": [
+     9897,
+     12049
+    ],
+    "inspection": [
+     2231,
+     4422
+    ],
+    "approach": [
+     3409,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.724969882460196,
+    "ci95": 0.00920734166088814
+   },
+   "completed": {
+    "transit": [
+     9906,
+     12049
+    ],
+    "inspection": [
+     2236,
+     4422
+    ],
+    "approach": [
+     3423,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.7258815485299385,
+    "ci95": 0.009185202485590686
+   },
+   "escalations_with_level": [
+    22266,
+    22266
+   ],
+   "escalations_without_level": [
+    28,
+    8447
+   ],
+   "inspection_with_level": [
+    22495,
+    22495
+   ],
+   "longest_response_us": {
+    "first result": 41430,
+    "escalation with level": 56801,
+    "inspection with level": 57579
+   },
+   "changes_off_boundary": 0,
+   "audit": {
+    "exclusive": [
+     3295818,
+     0
+    ],
+    "contiguous": [
+     2602291,
+     0
+    ],
+    "length": [
+     2602291,
+     0
+    ],
+    "period": [
+     2602291,
+     0
+    ],
+    "budget": [
+     577412,
+     0
+    ],
+    "start": [
+     2602291,
+     0
+    ],
+    "suspended": [
+     2602291,
+     0
+    ],
+    "time": [
+     2921267,
+     0
+    ],
+    "resumption": [
+     0,
+     0
+    ],
+    "deadline": [
+     159342,
+     0
+    ],
+    "dropped": [
+     2921317,
+     0
+    ],
+    "kernel": [
+     100,
+     0
+    ]
+   }
+  },
+  {
+   "method": "fixed, person + idle",
+   "exec": "frame",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.4919830198086899,
+   "completed": {
+    "transit": [
+     12028,
+     12049
+    ],
+    "inspection": [
+     4416,
+     4422
+    ],
+    "approach": [
+     6907,
+     6946
+    ],
+    "landing": [
+     7269,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.9969719662683554,
+    "ci95": 0.0006327731925110354
+   }
+  },
+  {
+   "method": "fixed, obstacle + idle",
+   "exec": "frame",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.4919121752828599,
+   "completed": {
+    "transit": [
+     12026,
+     12049
+    ],
+    "inspection": [
+     4411,
+     4422
+    ],
+    "approach": [
+     6910,
+     6946
+    ],
+    "landing": [
+     7269,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.9968417282583922,
+    "ci95": 0.0006214438131494078
+   }
+  },
+  {
+   "method": "fixed, equal + idle",
+   "exec": "frame",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.48981483563139494,
+   "completed": {
+    "transit": [
+     12042,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6936,
+     6946
+    ],
+    "landing": [
+     7290,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.9992511314427116,
+    "ci95": 0.0002843909761418721
+   }
+  },
+  {
+   "method": "elastic + idle",
+   "exec": "frame",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.42026416142526163,
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4416,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.9998046429850552,
+    "ci95": 0.00015241488889471954
+   }
+  },
+  {
+   "method": "no servers",
+   "exec": "frame",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.4895637010303721,
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   }
   },
   {
    "method": "fixed, person",
    "exec": "wcet",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 0.1516728029454138,
-    "inspection": 0.4960955443270556,
-    "approach": 0.4922924621694244,
-    "landing": 0.917574931880109
-   },
-   "completed_all": 0.4565405163312966,
-   "completed_all_ci95": 0.010740612806152712,
-   "escalations": {
-    "transit": 12494,
-    "inspection": 4354,
-    "approach": 7071,
-    "landing": 7340
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.5206555660801078,
-   "hi_results": 159435,
+   "hi_results": 159342,
    "hi_late": 0,
    "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.5198765545751192,
+   "guaranteed": {
+    "transit": [
+     1746,
+     12049
+    ],
+    "inspection": [
+     2291,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.4615635073096083,
+    "ci95": 0.00893660594067379
+   },
+   "completed": {
+    "transit": [
+     1746,
+     12049
+    ],
+    "inspection": [
+     2291,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.4615635073096083,
+    "ci95": 0.00893660594067379
+   },
    "escalations_with_level": [
-    14252,
-    14252
+    14176,
+    14176
    ],
    "escalations_without_level": [
     0,
-    16988
+    16537
    ],
-   "longest_response_us": 41449,
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 41449,
+    "escalation with level": 50304,
+    "inspection with level": 58017
+   },
    "changes_off_boundary": 0,
    "audit": {
     "exclusive": [
-     3816600,
+     3812370,
      0
     ],
     "contiguous": [
-     2939438,
+     2935194,
      0
     ],
     "length": [
-     2939438,
+     2935194,
      0
     ],
     "period": [
-     2939438,
+     2935194,
      0
     ],
     "budget": [
-     763265,
+     762663,
+     0
+    ],
+    "start": [
+     2935194,
+     0
+    ],
+    "suspended": [
+     2935194,
      0
     ],
     "time": [
-     3258387,
+     3254142,
      0
     ],
     "resumption": [
-     2939379,
+     2935133,
      0
     ],
     "deadline": [
@@ -659,7 +2031,7 @@
      0
     ],
     "dropped": [
-     3258454,
+     3254212,
      0
     ],
     "kernel": [
@@ -673,62 +2045,108 @@
    "exec": "wcet",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 0.8513793653324828,
-    "inspection": 0.5030871255431054,
-    "approach": 0.4951195360022634,
-    "landing": 0.0825587752870421
-   },
-   "completed_all": 0.542555910543131,
-   "completed_all_ci95": 0.011043285608178601,
-   "escalations": {
-    "transit": 12542,
-    "inspection": 4373,
-    "approach": 7069,
-    "landing": 7316
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.5274853637086467,
-   "hi_results": 159440,
+   "hi_results": 159342,
    "hi_late": 0,
    "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.5257024996193573,
+   "guaranteed": {
+    "transit": [
+     10303,
+     12049
+    ],
+    "inspection": [
+     2131,
+     4422
+    ],
+    "approach": [
+     3536,
+     6946
+    ],
+    "landing": [
+     567,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.5384364926903917,
+    "ci95": 0.00893660594067379
+   },
+   "completed": {
+    "transit": [
+     10303,
+     12049
+    ],
+    "inspection": [
+     2131,
+     4422
+    ],
+    "approach": [
+     3536,
+     6946
+    ],
+    "landing": [
+     567,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.5384364926903917,
+    "ci95": 0.00893660594067379
+   },
    "escalations_with_level": [
-    16981,
-    16981
+    16537,
+    16537
    ],
    "escalations_without_level": [
     0,
-    14318
+    14176
    ],
-   "longest_response_us": 28858,
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 28858,
+    "escalation with level": 56088,
+    "inspection with level": 58017
+   },
    "changes_off_boundary": 0,
    "audit": {
     "exclusive": [
-     3758050,
+     3748777,
      0
     ],
     "contiguous": [
-     2977589,
+     2967856,
      0
     ],
     "length": [
-     2977589,
+     2967856,
      0
     ],
     "period": [
-     2977589,
+     2967856,
      0
     ],
     "budget": [
-     766050,
+     765021,
+     0
+    ],
+    "start": [
+     2967856,
+     0
+    ],
+    "suspended": [
+     2967856,
      0
     ],
     "time": [
-     3296552,
+     3286822,
      0
     ],
     "resumption": [
-     2977538,
+     2967808,
      0
     ],
     "deadline": [
@@ -736,7 +2154,130 @@
      0
     ],
     "dropped": [
-     3296609,
+     3286876,
+     0
+    ],
+    "kernel": [
+     100,
+     0
+    ]
+   }
+  },
+  {
+   "method": "fixed, equal",
+   "exec": "wcet",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.548477065496714,
+   "guaranteed": {
+    "transit": [
+     0,
+     12049
+    ],
+    "inspection": [
+     0,
+     4422
+    ],
+    "approach": [
+     0,
+     6946
+    ],
+    "landing": [
+     0,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.0,
+    "ci95": 0.0
+   },
+   "completed": {
+    "transit": [
+     0,
+     12049
+    ],
+    "inspection": [
+     0,
+     4422
+    ],
+    "approach": [
+     0,
+     6946
+    ],
+    "landing": [
+     0,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.0,
+    "ci95": 0.0
+   },
+   "escalations_with_level": [
+    0,
+    0
+   ],
+   "escalations_without_level": [
+    0,
+    30713
+   ],
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 42583,
+    "escalation with level": 0,
+    "inspection with level": 64663
+   },
+   "changes_off_boundary": 0,
+   "audit": {
+    "exclusive": [
+     3982574,
+     0
+    ],
+    "contiguous": [
+     3105362,
+     0
+    ],
+    "length": [
+     3105362,
+     0
+    ],
+    "period": [
+     3105362,
+     0
+    ],
+    "budget": [
+     398837,
+     0
+    ],
+    "start": [
+     3105362,
+     0
+    ],
+    "suspended": [
+     3105362,
+     0
+    ],
+    "time": [
+     3424318,
+     0
+    ],
+    "resumption": [
+     3105301,
+     0
+    ],
+    "deadline": [
+     159342,
+     0
+    ],
+    "dropped": [
+     3424383,
      0
     ],
     "kernel": [
@@ -750,62 +2291,108 @@
    "exec": "wcet",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 0.8511334610472542,
-    "inspection": 0.4963319578175149,
-    "approach": 0.4924402995619613,
-    "landing": 0.917574931880109
-   },
-   "completed_all": 0.7361931836330533,
-   "completed_all_ci95": 0.009451426348030225,
-   "escalations": {
-    "transit": 12528,
-    "inspection": 4362,
-    "approach": 7077,
-    "landing": 7340
-   },
-   "inspection_accuracy": 0.7500337823021738,
-   "npu_load": 0.46097886687671463,
-   "hi_results": 159436,
+   "hi_results": 159342,
    "hi_late": 0,
    "violations": 0,
+   "inspection_accuracy": 0.7500992906229217,
+   "npu_load": 0.4594999394914087,
+   "guaranteed": {
+    "transit": [
+     10271,
+     12049
+    ],
+    "inspection": [
+     2290,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.7391007065412041,
+    "ci95": 0.009246421652845364
+   },
+   "completed": {
+    "transit": [
+     10287,
+     12049
+    ],
+    "inspection": [
+     2292,
+     4422
+    ],
+    "approach": [
+     3410,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.7396867775860385,
+    "ci95": 0.009282358999007848
+   },
    "escalations_with_level": [
-    23004,
-    23004
+    22700,
+    22700
    ],
    "escalations_without_level": [
-    25,
-    8284
+    18,
+    8013
    ],
-   "longest_response_us": 41449,
+   "inspection_with_level": [
+    22495,
+    22495
+   ],
+   "longest_response_us": {
+    "first result": 41449,
+    "escalation with level": 56088,
+    "inspection with level": 58017
+   },
    "changes_off_boundary": 0,
    "audit": {
     "exclusive": [
-     3138506,
+     3129939,
      0
     ],
     "contiguous": [
-     2605481,
+     2597317,
      0
     ],
     "length": [
-     2605481,
+     2597317,
      0
     ],
     "period": [
-     2605481,
+     2597317,
      0
     ],
     "budget": [
-     600562,
+     599600,
+     0
+    ],
+    "start": [
+     2597317,
+     0
+    ],
+    "suspended": [
+     2597317,
      0
     ],
     "time": [
-     2924440,
+     2916279,
      0
     ],
     "resumption": [
-     2605431,
+     2597269,
      0
     ],
     "deadline": [
@@ -813,7 +2400,7 @@
      0
     ],
     "dropped": [
-     2924497,
+     2916335,
      0
     ],
     "kernel": [
@@ -827,62 +2414,108 @@
    "exec": "wcet",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 1.0,
-    "inspection": 1.0,
-    "approach": 1.0,
-    "landing": 1.0
-   },
-   "completed_all": 1.0,
-   "completed_all_ci95": 0.0,
-   "escalations": {
-    "transit": 12492,
-    "inspection": 4352,
-    "approach": 7063,
-    "landing": 7346
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.5618888480041827,
-   "hi_results": 159472,
+   "hi_results": 159342,
    "hi_late": 0,
    "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.5599772879966924,
+   "guaranteed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   },
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   },
    "escalations_with_level": [
-    31232,
-    31232
+    30713,
+    30713
    ],
    "escalations_without_level": [
     0,
     0
    ],
-   "longest_response_us": 14021,
+   "inspection_with_level": [
+    79671,
+    79671
+   ],
+   "longest_response_us": {
+    "first result": 14021,
+    "escalation with level": 50304,
+    "inspection with level": 52233
+   },
    "changes_off_boundary": 0,
    "audit": {
     "exclusive": [
-     6120415,
+     6109378,
      0
     ],
     "contiguous": [
-     3177526,
+     3167076,
      0
     ],
     "length": [
-     3177526,
+     3167076,
      0
     ],
     "period": [
-     3177526,
+     3167076,
      0
     ],
     "budget": [
-     620834,
+     619787,
+     0
+    ],
+    "start": [
+     3167076,
+     0
+    ],
+    "suspended": [
+     3167076,
      0
     ],
     "time": [
-     3496508,
+     3486065,
      0
     ],
     "resumption": [
-     3177464,
+     3167021,
      0
     ],
     "deadline": [
@@ -890,7 +2523,7 @@
      0
     ],
     "dropped": [
-     3496576,
+     3486126,
      0
     ],
     "kernel": [
@@ -904,62 +2537,108 @@
    "exec": "wcet",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 0.8244969658256148,
-    "inspection": 0.5023989033584647,
-    "approach": 0.4987948390755707,
-    "landing": 0.917574931880109
-   },
-   "completed_all": 0.7278711574103662,
-   "completed_all_ci95": 0.009492293258537746,
-   "escalations": {
-    "transit": 12524,
-    "inspection": 4377,
-    "approach": 7053,
-    "landing": 7340
-   },
-   "inspection_accuracy": 0.7007609752552829,
-   "npu_load": 0.4602870145061217,
-   "hi_results": 159436,
+   "hi_results": 159342,
    "hi_late": 0,
    "violations": 0,
+   "inspection_accuracy": 0.7020822655730437,
+   "npu_load": 0.4584480957029746,
+   "guaranteed": {
+    "transit": [
+     9897,
+     12049
+    ],
+    "inspection": [
+     2231,
+     4422
+    ],
+    "approach": [
+     3409,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "guaranteed_all": {
+    "share": 0.724969882460196,
+    "ci95": 0.00920734166088814
+   },
+   "completed": {
+    "transit": [
+     9906,
+     12049
+    ],
+    "inspection": [
+     2235,
+     4422
+    ],
+    "approach": [
+     3420,
+     6946
+    ],
+    "landing": [
+     6729,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.7257513105199752,
+    "ci95": 0.00918253340690626
+   },
    "escalations_with_level": [
-    22730,
-    22730
+    22266,
+    22266
    ],
    "escalations_without_level": [
-    29,
-    8545
+    24,
+    8447
    ],
-   "longest_response_us": 41449,
+   "inspection_with_level": [
+    22495,
+    22495
+   ],
+   "longest_response_us": {
+    "first result": 41449,
+    "escalation with level": 56088,
+    "inspection with level": 58017
+   },
    "changes_off_boundary": 0,
    "audit": {
     "exclusive": [
-     3132024,
+     3121477,
      0
     ],
     "contiguous": [
-     2601654,
+     2591537,
      0
     ],
     "length": [
-     2601654,
+     2591537,
      0
     ],
     "period": [
-     2601654,
+     2591537,
      0
     ],
     "budget": [
-     600265,
+     599160,
+     0
+    ],
+    "start": [
+     2591537,
+     0
+    ],
+    "suspended": [
+     2591537,
      0
     ],
     "time": [
-     2920613,
+     2910499,
      0
     ],
     "resumption": [
-     2601604,
+     2591489,
      0
     ],
     "deadline": [
@@ -967,7 +2646,7 @@
      0
     ],
     "dropped": [
-     2920670,
+     2910555,
      0
     ],
     "kernel": [
@@ -981,100 +2660,197 @@
    "exec": "wcet",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 0.9529374099567792,
-    "inspection": 0.9627928341754708,
-    "approach": 0.8457078206760006,
-    "landing": 0.9550469963220269
-   },
-   "completed_all": 0.930550223928343,
-   "completed_all_ci95": 0.004748648474542265,
-   "escalations": {
-    "transit": 12494,
-    "inspection": 4354,
-    "approach": 7071,
-    "landing": 7341
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.5626329846790905,
-   "hi_results": 159438,
+   "hi_results": 159342,
    "hi_late": 0,
-   "violations": 0
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.5606829828259942,
+   "completed": {
+    "transit": [
+     11533,
+     12049
+    ],
+    "inspection": [
+     4217,
+     4422
+    ],
+    "approach": [
+     5838,
+     6946
+    ],
+    "landing": [
+     6934,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.928662130042653,
+    "ci95": 0.0043348278756866945
+   }
   },
   {
    "method": "fixed, obstacle + idle",
    "exec": "wcet",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 0.9535124790686548,
-    "inspection": 0.962954493482735,
-    "approach": 0.8467958692884425,
-    "landing": 0.9515622868058398
-   },
-   "completed_all": 0.9302823198773633,
-   "completed_all_ci95": 0.004863149187624632,
-   "escalations": {
-    "transit": 12541,
-    "inspection": 4373,
-    "approach": 7069,
-    "landing": 7329
-   },
-   "inspection_accuracy": 0.7521,
-   "npu_load": 0.5628995610442322,
-   "hi_results": 159454,
+   "hi_results": 159342,
    "hi_late": 0,
-   "violations": 0
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.5607571870221069,
+   "completed": {
+    "transit": [
+     11533,
+     12049
+    ],
+    "inspection": [
+     4217,
+     4422
+    ],
+    "approach": [
+     5838,
+     6946
+    ],
+    "landing": [
+     6934,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.928662130042653,
+    "ci95": 0.0043348278756866945
+   }
+  },
+  {
+   "method": "fixed, equal + idle",
+   "exec": "wcet",
+   "missions": 100,
+   "hours": 1.4763353491666666,
+   "hi_results": 159342,
+   "hi_late": 0,
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.5588333298612412,
+   "completed": {
+    "transit": [
+     11017,
+     12049
+    ],
+    "inspection": [
+     4012,
+     4422
+    ],
+    "approach": [
+     4730,
+     6946
+    ],
+    "landing": [
+     6572,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.8573242600853059,
+    "ci95": 0.008669655751373382
+   }
   },
   {
    "method": "elastic + idle",
    "exec": "wcet",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 1.0,
-    "inspection": 0.963319578175149,
-    "approach": 1.0,
-    "landing": 1.0
-   },
-   "completed_all": 0.9948898115618013,
-   "completed_all_ci95": 0.0012700720116214789,
-   "escalations": {
-    "transit": 12527,
-    "inspection": 4362,
-    "approach": 7077,
-    "landing": 7344
-   },
-   "inspection_accuracy": 0.7520320959459459,
-   "npu_load": 0.5371015304911179,
-   "hi_results": 159442,
+   "hi_results": 159342,
    "hi_late": 0,
-   "violations": 0
+   "violations": 0,
+   "inspection_accuracy": 0.7521,
+   "npu_load": 0.4798877813754743,
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4217,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 0.9933253019893856,
+    "ci95": 0.0015877527468883834
+   }
   },
   {
    "method": "no servers",
    "exec": "wcet",
    "missions": 100,
    "hours": 1.4763353491666666,
-   "completed": {
-    "transit": 1.0,
-    "inspection": 1.0,
-    "approach": 1.0,
-    "landing": 1.0
-   },
-   "completed_all": 1.0,
-   "completed_all_ci95": 0.0,
-   "escalations": {
-    "transit": 12493,
-    "inspection": 4352,
-    "approach": 7072,
-    "landing": 7345
-   },
-   "inspection_accuracy": 0.7467722376590196,
-   "npu_load": 0.5606913938553765,
-   "hi_results": 159461,
+   "hi_results": 159342,
    "hi_late": 0,
-   "violations": 0
+   "violations": 0,
+   "inspection_accuracy": 0.7452642429616494,
+   "npu_load": 0.5587699892763957,
+   "completed": {
+    "transit": [
+     12049,
+     12049
+    ],
+    "inspection": [
+     4422,
+     4422
+    ],
+    "approach": [
+     6946,
+     6946
+    ],
+    "landing": [
+     7296,
+     7296
+    ]
+   },
+   "completed_all": {
+    "share": 1.0,
+    "ci95": 0.0
+   }
   }
- ]
+ ],
+ "elastic_minus_best_fixed": {
+  "uniform": {
+   "guaranteed": {
+    "share": 0.20066421385081237,
+    "ci95": 0.013491247561553676
+   },
+   "completed": {
+    "share": 0.2012828443981376,
+    "ci95": 0.013493019345478538
+   }
+  },
+  "frame": {
+   "guaranteed": {
+    "share": 0.20066421385081237,
+    "ci95": 0.013491247561553676
+   },
+   "completed": {
+    "share": 0.2012502848956468,
+    "ci95": 0.013501257374843475
+   }
+  },
+  "wcet": {
+   "guaranteed": {
+    "share": 0.20066421385081237,
+    "ci95": 0.013491247561553676
+   },
+   "completed": {
+    "share": 0.2012502848956468,
+    "ci95": 0.013501257374843475
+   }
+  }
+ }
 }

@@ -58,14 +58,13 @@ def budgets(ax, d):
             ax.fill_between([t / 1e6 + 0.06, nxt / 1e6 - 0.06], top + gap, top + extra - gap,
                             color=COLOR[who], lw=0)
             ax.text((t + nxt) / 2e6, top + extra / 2, NAME[who], ha="center",
-                    va="center_baseline", color="white", weight="bold")
+                    va="center_baseline", color=INK, weight="bold")
             top += extra
     ax.axhline(PERIOD_MS, color=SOFT, lw=0.6, ls=(0, (4, 2.5)))
     for a, b, s in d["phases"]:
-        ax.text((a + b) / 2e6, PERIOD_MS + 0.8, s, ha="center", va="bottom", style="italic")
+        ax.text((a + b) / 2e6, PERIOD_MS + 1.2, s, ha="center", va="bottom", style="italic")
         if a:
-            ax.plot([a / 1e6] * 2, [PERIOD_MS + 0.6, PERIOD_MS + 3.6], color=SOFT, lw=0.5,
-                    clip_on=False)
+            ax.plot([a / 1e6] * 2, [PERIOD_MS, PERIOD_MS + 1.1], color=SOFT, lw=0.6, clip_on=False)
     ax.set(xlim=(0, end), ylim=(0, PERIOD_MS + 0.2), yticks=(0, 10, 22.2),
            yticklabels=("0", "10", "22.2"))
     ax.set_ylabel("Budget (ms)")
@@ -101,24 +100,18 @@ def schedule(ax, d):
     for a, b, who, stage, _, _ in segments:
         ax.barh(lane[who], ms(b) - ms(a) - 0.14, left=ms(a) + 0.07, height=0.44,
                 color=(TINT, COLOR)[stage][who], lw=0)
-    # the start rule suspends a server that still has work: last segment in the period
+    for t, who, _ in d["suspensions"]:
+        if who in lane:
+            ax.plot(ms(t), lane[who] + 0.31, marker="v", ms=2.6, color=INK, mew=0)
     period = lambda t: (t - d["switch_us"]) // PERIOD_US
-    jobs = {}
-    for a, b, who, stage, index, release in segments:
-        jobs.setdefault((who, release), []).append((a, b, stage, index))
-    for (who, release), segs in jobs.items():
-        for k in {period(a) for a, *_ in segs}:
-            a, b, stage, index = max(x for x in segs if period(x[0]) == k)
-            finished = (stage == 1 and index == 19) or (stage == 0 and index == 12)
-            if not finished:
-                ax.plot(ms(b), lane[who] + 0.31, marker="v", ms=2.6, color=INK, mew=0)
-        large = [x for x in segs if x[2] == 1]
-        if large:
-            done = max(large)[3] == 19
-            starts = [period(x[0]) for x in large]
+    completed = {(who, release): done for release, who, done in d["escalations"]}
+    for who, release in completed:
+        larger = [a for a, _, *job in segments if job[0] == who and job[1] == 1 and job[3] == release]
+        if larger:
+            starts = [period(a) for a in larger]
             main_period = max(set(starts), key=starts.count)
             ax.text(main_period * PERIOD_MS + 1.0, lane[who] + 0.44,
-                    "completed" if done else "dropped", ha="left", va="bottom",
+                    "completed" if completed[who, release] else "dropped", ha="left", va="bottom",
                     bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     held = {t: {} for t in (-3, 0)}
     for t, who, budget in d["budgets"]:
@@ -146,7 +139,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=Path("results/fig1.pdf"))
     a = ap.parse_args()
     d = json.loads(a.data.read_text())
-    fig = plt.figure(figsize=(7.16, 2.0))
+    fig = plt.figure(figsize=(7.16, 1.86))
     left = fig.add_gridspec(2, 1, left=0.068, right=0.530, top=0.895, bottom=0.165,
                             height_ratios=(1.95, 1), hspace=0.10)
     right = fig.add_gridspec(1, 1, left=0.612, right=0.984, top=0.985, bottom=0.165)

@@ -2,13 +2,18 @@
 
 Every function releases a job per frame. The job of a HI function runs the small
 network and, if that one is unsure, the larger one; the job of a LO function runs
-the largest network that its budget guarantees. At the deadline an incomplete job is
-dropped after the running segment, and the result of the last complete network
-counts.
+the largest network that its budget guarantees, or none if that is 0. At the
+deadline an incomplete job is dropped after the running segment, and the result of
+the last complete network counts.
 
 Whether the small network is unsure follows a Markov chain per function: an
 escalation is followed by another one with the probability STAY_ESCALATED, and the
-other transition probability keeps the escalation rate of the situation.
+other transition probability keeps the escalation rate of the situation at the
+release.
+
+Every job draws its random numbers from a generator of its own, which depends only
+on the mission, the function, and the frame. In a mission, all methods thus see the
+same escalations and the same execution times.
 """
 
 from __future__ import annotations
@@ -16,7 +21,8 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 
-from .drone import FRAME_US, PERIOD_US, STAY_ESCALATED, Function, Network
+from .budgets import budget, network_time
+from .drone import FRAME_US, STAY_ESCALATED, Function, Network
 from .kernel import Server
 
 
@@ -37,6 +43,9 @@ class Job:
     deadline_us: int
     situation: str                          # at the release
     networks: tuple[Network, ...]
+    rng: random.Random
+    unsure: bool = False                    # whether the small network will be unsure
+    share: float = 0.0                      # exec_model "frame": 0 shortest time, 1 WCET
     network: int = 0                        # index of the current network
     index: int = 0                          # index of the current segment in it
     segment: RunningSegment | None = None   # None once complete or dropped
@@ -57,6 +66,7 @@ class Job:
 class Record:
     """Outcome of one job. ``on_time`` refers to the first network."""
 
+    name: str
     function: str
     hi: bool
     situation: str
@@ -68,18 +78,23 @@ class Record:
     accuracy: float                         # of the result; 0 if there is none or it does not count
 
 
+EXEC_MODELS = ("uniform", "frame", "wcet")
+
+
 class Workload:
     def __init__(self, functions: list[Function], seed: int, exec_model: str = "uniform",
                  situation: str = "transit"):
-        if exec_model not in ("uniform", "wcet"):
-            raise ValueError("exec_model must be 'uniform' or 'wcet'")
+        """``exec_model``: "uniform" for uniformly distributed execution times,
+        independent for every segment, "frame" for the same distribution with one
+        random number for all segments of a frame, "wcet" for the WCETs."""
+        if exec_model not in EXEC_MODELS:
+            raise ValueError(f"exec_model must be one of {', '.join(EXEC_MODELS)}")
         self.functions, self.exec_model, self.situation = functions, exec_model, situation
+        self.seed = seed
         self.jobs: dict[str, Job | None] = {f.name: None for f in functions}
         self.records: list[Record] = []
         self._count = {f.name: 0 for f in functions}
-        self._last_escalated = {f.name: False for f in functions}
-        self._times = random.Random(f"{seed}/exec")
-        self._escalations = random.Random(f"{seed}/escalation")
+        self._unsure = {f.name: False for f in functions}       # in the latest frame
 
     # ------------------------------------------------------------------ called by the kernel
 
@@ -106,7 +121,7 @@ class Workload:
         job.index += 1
         if job.index == len(job.networks[job.network].segments):
             job.completed += 1
-            if job.network + 1 < len(job.networks) and self._unsure(job.function):
+            if job.network + 1 < len(job.networks) and job.unsure:
                 job.escalated, job.network, job.index = True, 1, 0
             else:
                 job.segment = None
@@ -117,43 +132,57 @@ class Workload:
     # ------------------------------------------------------------------ jobs
 
     def _release(self, f: Function, t: int) -> None:
-        networks = f.networks if f.hi else (self.choose_network(f),)
-        job = Job(f"{f.name}#{self._count[f.name]}", f, t, t + FRAME_US, self.situation, networks)
+        self.sim.queue.push(t + FRAME_US, "frame", f)
+        networks = f.networks if f.hi else self.choose_network(f)
+        name = f"{f.name}#{self._count[f.name]}"
+        job = Job(name, f, t, t + FRAME_US, self.situation, networks,
+                  random.Random(f"{self.seed}/{name}"))
+        if len(networks) > 1:
+            job.unsure = self._draw_unsure(job)
+        if self.exec_model == "frame":
+            job.share = job.rng.random()
         self._count[f.name] += 1
         self.jobs[f.name] = job
+        if not networks:                                    # paused: a frame without a result
+            self._close(job)
+            return
         self._next_segment(job)
-        self.sim.queue.push(t + FRAME_US, "frame", f)
         self.sim.queue.push(job.deadline_us, "deadline", job)
 
-    def choose_network(self, f: Function) -> Network:
-        """The largest network of a LO function that fits into its budgets until
-        the deadline. Without a budget the choice does not matter."""
-        budget = next(s.budget_us for s in self.sim.servers.values()
-                      if s.function == f.name and s.resource.startswith("npu"))
-        fits = [n for n in f.networks if sum(n.npu_wcets) <= budget * (FRAME_US // PERIOD_US)]
-        return fits[-1] if fits else f.networks[0]
+    def choose_network(self, f: Function) -> tuple[Network, ...]:
+        """The largest network of a LO function whose budget level (2) its server
+        holds at the release, or none: the function pauses."""
+        held = next(s.budget_us for s in self.sim.servers.values()
+                    if s.function == f.name and s.resource.startswith("npu"))
+        longest = max(w for n in f.networks for w in n.npu_wcets)
+        periods = FRAME_US // self.sim.period_us
+        fits = [n for n in f.networks
+                if budget(network_time(n.npu_wcets), longest, periods) <= held]
+        return tuple(fits[-1:])
 
     def _next_segment(self, job: Job) -> None:
         s = job.networks[job.network].segments[job.index]
-        time = s.wcet_us if self.exec_model == "wcet" else self._times.randint(s.bcet_us, s.wcet_us)
+        time = {"uniform": lambda: job.rng.randint(s.bcet_us, s.wcet_us),
+                "frame": lambda: round(s.bcet_us + job.share * (s.wcet_us - s.bcet_us)),
+                "wcet": lambda: s.wcet_us}[self.exec_model]()
         job.segment = RunningSegment(job, s.on_npu, time, s.bcet_us, s.wcet_us)
 
-    def _unsure(self, f: Function) -> bool:
-        p = f.escalation[self.situation]
-        if self._last_escalated[f.name]:
+    def _draw_unsure(self, job: Job) -> bool:
+        name, p = job.function.name, job.function.escalation[job.situation]
+        if self._unsure[name]:
             p = STAY_ESCALATED
         elif p < 1:
             p = min(1, p * (1 - STAY_ESCALATED) / (1 - p))
-        self._last_escalated[f.name] = self._escalations.random() < p
-        return self._last_escalated[f.name]
+        self._unsure[name] = job.rng.random() < p
+        return self._unsure[name]
 
     def _close(self, job: Job) -> None:
         f = job.function
         self.jobs[f.name] = None
         counts = job.completed > 0 and (f.hi or job.situation in f.counts_in)
         self.records.append(Record(
-            f.name, f.hi, job.situation, job.release_us, job.deadline_us, job.completed > 0,
-            job.escalated, job.completed > 1,
+            job.name, f.name, f.hi, job.situation, job.release_us, job.deadline_us,
+            job.completed > 0, job.escalated, job.completed > 1,
             job.networks[job.completed - 1].accuracy if counts else 0.0))
         if f.hi and not job.completed:
             self.sim.result.violations.append(f"{job.name}: no result by {job.deadline_us} us")
@@ -173,5 +202,5 @@ class PriorityWorkload(Workload):
         return min(jobs, key=lambda j: (j.network if j.function.hi else 2,
                                         order.index(j.function.name))).segment
 
-    def choose_network(self, f: Function) -> Network:
-        return f.networks[-1]               # no budget limits the choice
+    def choose_network(self, f: Function) -> tuple[Network, ...]:
+        return f.networks[-1:]              # no budget limits the choice
